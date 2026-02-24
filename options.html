@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大模型翻译 - 配置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="hero">
+        <h1>大模型翻译 配置</h1>
+        <p>先用 mock 跑通流程，再接入真实翻译接口。</p>
+      </section>
+
+      <section class="card">
+        <h2>OpenAI 兼容接口</h2>
+        <div class="grid">
+          <label>
+            <span>Base URL</span>
+            <input id="openaiBaseUrl" type="text" placeholder="https://api.openai.com" />
+          </label>
+          <label>
+            <span>模型名</span>
+            <input id="openaiModel" type="text" placeholder="gpt-4o-mini" />
+          </label>
+        </div>
+        <label>
+          <span>API Key</span>
+          <input id="openaiApiKey" type="password" placeholder="sk-..." />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>LibreTranslate</h2>
+        <div class="grid">
+          <label>
+            <span>接口 URL</span>
+            <input id="libreEndpoint" type="text" placeholder="https://libretranslate.com/translate" />
+          </label>
+          <label>
+            <span>API Key（可选）</span>
+            <input id="libreApiKey" type="password" placeholder="可留空" />
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>说明</h2>
+        <ul>
+          <li>网页文本会发送到你配置的翻译接口。</li>
+          <li>建议后续加自建后端代理，避免在扩展端暴露密钥。</li>
+          <li>浏览器内置页、扩展商店页通常不能注入脚本。</li>
+        </ul>
+      </section>
+
+      <div class="footer">
+        <button id="save" class="primary" type="button">保存配置</button>
+        <p id="status">就绪</p>
+      </div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+  </html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>大模型翻译</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="panel-header">
+        <h1>大模型翻译</h1>
+        <button id="open-options" class="ghost-btn" type="button">配置</button>
+      </header>
+
+      <label class="switch-row">
+        <span>启用扩展</span>
+        <input id="enabled" type="checkbox" />
+      </label>
+
+      <div class="grid">
+        <label>
+          <span>翻译引擎</span>
+          <select id="provider">
+            <option value="mock">mock（演示）</option>
+            <option value="libre">LibreTranslate</option>
+            <option value="openai">OpenAI 兼容接口</option>
+          </select>
+        </label>
+        <label>
+          <span>目标语言</span>
+          <input id="targetLang" type="text" placeholder="zh-CN" />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>
+          <span>源语言</span>
+          <input id="sourceLang" type="text" placeholder="auto" />
+        </label>
+        <label>
+          <span>显示模式</span>
+          <select id="displayMode">
+            <option value="bilingual">双语（原文+译文）</option>
+            <option value="translationOnly">仅译文</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>
+          <span>单次段落数</span>
+          <input id="batchSize" type="number" min="1" max="20" />
+        </label>
+        <label>
+          <span>最大段落数</span>
+          <input id="maxBlocks" type="number" min="10" max="500" />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>
+          <span>最小文本长度</span>
+          <input id="minTextLength" type="number" min="1" max="100" />
+        </label>
+        <div></div>
+      </div>
+
+      <label class="switch-row">
+        <span>打开页面自动翻译</span>
+        <input id="autoTranslateOnOpen" type="checkbox" />
+      </label>
+
+      <label class="switch-row">
+        <span>动态内容自动翻译</span>
+        <input id="autoTranslateDynamic" type="checkbox" />
+      </label>
+
+      <div class="actions">
+        <button id="translate-now" class="primary-btn" type="button">翻译当前页面</button>
+        <button id="clear-now" class="secondary-btn" type="button">显示原文</button>
+      </div>
+
+      <p id="status" class="status">就绪</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+  </html>

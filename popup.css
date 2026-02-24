@@ -1,0 +1,121 @@
+:root {
+  --bg: #f5f4ee;
+  --card: #fffdf5;
+  --line: #ddd5bf;
+  --ink: #1e1c16;
+  --muted: #6a6457;
+  --accent: #0b7a75;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(217, 93, 57, 0.1), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(11, 122, 117, 0.14), transparent 45%),
+    var(--bg);
+  color: var(--ink);
+  font: 13px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+.panel {
+  padding: 12px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.panel-header h1 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+label > span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 253, 245, 0.8);
+}
+
+.switch-row > span {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.secondary-btn {
+  background: #fff;
+  color: var(--ink);
+}
+
+.ghost-btn {
+  background: transparent;
+  color: var(--accent);
+  padding: 6px 10px;
+}
+
+.status {
+  margin: 10px 2px 2px;
+  min-height: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
